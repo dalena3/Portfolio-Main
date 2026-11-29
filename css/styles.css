@@ -1,0 +1,848 @@
+/* ==========================================================================
+   Dalena Nguyen portfolio
+   Pages: index.html (home), about.html, project.html (case study)
+
+   HOW THIS FILE IS ORGANISED
+   1. Settings     colours, font, sizes 
+   2. Base         page defaults
+   3. Pill nav     the rounded menu used on every page
+   4. Footer
+   5. Home         intro + moving row of project cards
+   6. About        intro, experience, chat card, contact rows
+   7. Case study   project.html
+   8. Small screens
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. SETTINGS: edit these to restyle the whole site
+   ========================================================================== */
+
+:root {
+  /* Brand colours */
+  --paper: #ffffff;        /* page background */
+  --paper-2: #f4f7fb;      /* very light blue-grey panels */
+  --ink: #1a2332;          /* main text */
+  --ink-soft: #4a5668;     /* secondary text */
+  --muted: #8794a6;        /* light grey text (taglines) */
+  --line: #e3eaf2;         /* thin divider lines */
+  --line-strong: #7d8795;  /* darker divider lines (section tops) */
+  --sky: #9fd0f6;          /* soft blue */
+  --lilac: #c9b6f6;        /* soft purple */
+  --lilac-deep: #6d5cb0;   /* darker purple for hover/accents */
+  --blush: #f6cfe4;        /* soft pink */
+  --teal: #145860;         /* small labels */
+
+  /* Font (loaded from Google Fonts in each page's <head>) */
+  --font: Inter, "Segoe UI", system-ui, sans-serif;
+
+  /* Nav pill */
+  --pill-track: #dfe7f1;   /* the grey capsule behind the buttons */
+  --pill-hover: #ece5fc;   /* button colour on hover */
+
+  /* Page widths */
+  --page-width: 1030px;    /* About and project pages */
+
+  /* Home page project cards */
+  --card-width: clamp(200px, 24.5vw, 340px);
+  --card-ratio: 314 / 290;                      /* width / height */
+  --card-radius: clamp(28px, 3.75vw, 52px);     /* how round the corners are */
+  --card-gap: clamp(1.25rem, 13vw, 11rem);      /* space between cards */
+}
+
+
+/* ==========================================================================
+   2. BASE
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top:6rem;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+::selection {
+  background: #eadffc;
+  color: var(--ink);
+}
+
+/* "Skip to content" link for keyboard users (hidden until focused) */
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 30;
+  padding: 0.55rem 0.8rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  text-decoration: none;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+/* Centered column used by About, project and footer */
+.page {
+  width: min(var(--page-width), calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+/* Top row of About and project pages: label on the left, nav on the right */
+.page-top {
+  position: sticky;              /* stays at the top while you scroll */
+  top: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  /* Frosted white strip that runs the full width of the screen */
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 0 0 100vmax rgba(255, 255, 255, 0.88);
+  clip-path: inset(0 -100vmax);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.page-label {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+
+/* "← Back to home" link (About and project pages) */
+.back-link {
+  display: inline-block;
+  margin-bottom: 0.2rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.back-link span {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.back-link:hover,
+.back-link:focus-visible {
+  color: var(--lilac-deep);
+}
+
+.back-link:hover span,
+.back-link:focus-visible span {
+  transform: translateX(-4px);      /* arrow nudges left on hover */
+}
+
+
+/* ==========================================================================
+   3. PILL NAV: the rounded menu (about / work / contact)
+   ========================================================================== */
+
+.pill-nav {
+  display: inline-block;
+  padding: 0.4rem;
+  border-radius: 999px;
+  background: var(--pill-track);
+}
+
+.pill-nav ul {
+  display: flex;
+  gap: clamp(0.4rem, 3.3vw, 2.6rem);   /* space between the buttons */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pill-nav a {
+  display: block;
+  min-width: 5rem;                     /* keeps the buttons evenly wide */
+  padding: 0.45rem 1.2rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 1.1rem;
+  text-align: center;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.pill-nav a:hover,
+.pill-nav a:focus-visible {
+  background: var(--pill-hover);
+  color: var(--lilac-deep);
+}
+
+/* The page you're on */
+.pill-nav a[aria-current="page"] {
+  background: var(--lilac);
+  color: var(--ink);
+}
+
+
+/* ==========================================================================
+   4. FOOTER
+   ========================================================================== */
+
+.site-footer {
+  margin-top: clamp(4rem, 10vw, 8rem);
+  border-top: 1px solid var(--line-strong);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  padding: 2.5rem 0 3rem;
+}
+
+.footer-name {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.footer-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Outlined pills */
+.footer-nav a {
+  display: block;
+  padding: 0.3rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.footer-nav a:hover,
+.footer-nav a:focus-visible {
+  background: var(--pill-hover);
+  border-color: var(--lilac-deep);
+}
+
+/* The page you're on */
+.footer-nav a[aria-current="page"] {
+  background: var(--lilac);
+  border-color: var(--lilac);
+}
+
+
+/* ==========================================================================
+   5. HOME
+   ========================================================================== */
+
+.home-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(1.5rem, 4.4vw, 3.5rem) 0 1rem;
+  overflow-x: hidden;
+  font-size: clamp(1.1rem, 1.75vw, 1.4rem);   /* home text is a bit bigger */
+  line-height: 1.3;
+  /* Soft brand glow in the background: delete this block for plain white */
+  background:
+    radial-gradient(520px 340px at 88% 6%, rgba(246, 207, 228, 0.5), transparent 70%),
+    radial-gradient(560px 380px at 4% 62%, rgba(159, 208, 246, 0.35), transparent 70%),
+    var(--paper);
+}
+
+/* Name + intro on the left, email/linkedin on the right */
+.home-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  padding-inline: clamp(1.25rem, 10vw, 9rem);
+}
+
+.name {
+  margin: 0;
+  font-size: 1em;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.name span {                 /* "Designing for tools" */
+  display: block;
+  color: var(--muted);
+}
+
+.bio {
+  max-width: 22em;
+  margin: 1.4em 0 0;
+}
+
+.top-links {
+  display: flex;
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+}
+
+.top-links a {
+  text-decoration: none;
+}
+
+.top-links a:hover,
+.top-links a:focus-visible {
+  color: var(--lilac-deep);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* Nav pill + cards are pushed to the bottom of the screen */
+.work-strip {
+  margin-top: auto;
+  padding-top: 3rem;
+}
+
+.work-strip .pill-nav {
+  margin-left: 1.5rem;
+}
+
+/* ---- The moving row of project cards ---- */
+
+.carousel {
+  margin-top: 1rem;
+  padding: 1.25rem 0 0.75rem;     /* room for the card to lift on hover */
+  overflow-x: auto;               /* lets you scroll / swipe / drag */
+  overflow-y: hidden;
+  scrollbar-width: none;          /* hide the scrollbar */
+  cursor: grab;
+}
+
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.carousel-track {
+  display: flex;
+  width: max-content;
+}
+
+.carousel-set {
+  display: flex;
+  flex: none;
+}
+
+/* One project card */
+.card {
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--card-width);
+  aspect-ratio: var(--card-ratio);
+  margin-right: var(--card-gap);
+  overflow: hidden;
+  border-radius: var(--card-radius);
+  background: var(--paper-2);
+  box-shadow: 0 12px 30px rgba(150, 176, 210, 0.22);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Soft brand colour behind each image (shows while it loads) */
+.card:nth-child(4n + 1) { background: var(--sky); }
+.card:nth-child(4n + 2) { background: var(--lilac); }
+.card:nth-child(4n + 3) { background: var(--blush); }
+.card:nth-child(4n + 4) { background: #cfe9e6; }
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;    /* show the top of each design */
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* Hover / keyboard focus: lift the card */
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 18px 40px rgba(150, 176, 210, 0.35);
+}
+
+.card:focus-visible {
+  outline: 3px solid var(--lilac-deep);
+  outline-offset: 4px;
+}
+
+/* Little label that slides up on hover */
+.card-label {
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  font-size: 0.9rem;
+  line-height: 1.2;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.card:hover .card-label,
+.card:focus-visible .card-label {
+  opacity: 1;
+  transform: none;
+}
+
+/* Phones have no hover, so always show the label */
+@media (hover: none) {
+  .card-label {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* ==========================================================================
+   6. ABOUT
+   ========================================================================== */
+
+.about-page {
+  padding-bottom: 1rem;
+  font-size: 1.2rem;
+  line-height: 1.45;
+}
+
+.about-intro {
+  margin-top: clamp(3rem, 8vw, 5.5rem);
+}
+
+.kicker {                      /* "I design, build, and test ideas." */
+  margin: 0 0 0.4rem;
+  color: var(--muted);
+}
+
+.about-intro .bio {
+  max-width: 33rem;
+  margin: 0;
+}
+
+/* Picture collage (placeholder box: swap in an <img class="collage">) */
+.collage {
+  display: grid;
+  place-items: center;
+  min-height: clamp(200px, 24vw, 295px);
+  margin-top: 2rem;
+  border-radius: clamp(28px, 4vw, 48px);
+  background:
+    radial-gradient(360px 220px at 100% 0%, #f8e4f1 0%, transparent 70%),
+    radial-gradient(320px 220px at 0% 100%, #e4f2fc 0%, transparent 72%),
+    var(--paper-2);
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+img.collage {
+  width: 100%;
+  object-fit: cover;
+}
+
+/* Each block: Experience, Let's chat */
+.section {
+  margin-top: clamp(4rem, 10vw, 8rem);
+  scroll-margin-top: 2rem;
+}
+
+.section-label {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+/* Experience rows */
+.exp-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line-strong);
+}
+
+.exp-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+  gap: 0.25rem 1.5rem;
+  align-items: baseline;
+  padding: 1.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.exp-list .place { color: var(--ink-soft); }
+.exp-list .year  { color: var(--muted); white-space: nowrap; }
+
+
+/* "Let's chat" card with message bubbles */
+.chat-card {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  min-height: 300px;
+  padding: 1.75rem;
+  border-radius: clamp(28px, 4vw, 48px);
+  background: var(--paper-2);
+}
+
+.chat-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.chat-avatar {                 /* round placeholder: swap in an <img> later */
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: radial-gradient(circle at 35% 30%, #fff, var(--sky) 55%, var(--lilac) 85%, var(--blush));
+}
+
+.bubble {
+  margin: 0;
+  padding: 0.7rem 1.1rem;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.bubble-icon {                 /* round mail button next to the bubble */
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.bubble-icon:hover,
+.bubble-icon:focus-visible {
+  background: var(--pill-hover);
+  color: var(--lilac-deep);
+}
+
+/* Mail / LinkedIn rows */
+.info-rows {
+  margin: 3rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line-strong);
+}
+
+.info-rows li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.info-rows a {
+  text-underline-offset: 0.2em;
+}
+
+.info-rows a:hover {
+  color: var(--lilac-deep);
+}
+
+
+/* ==========================================================================
+   7. CASE STUDY (project.html)
+   ========================================================================== */
+
+.case-hero {
+  margin-top: clamp(3rem, 8vw, 5rem);
+}
+
+.eyebrow {                     /* small uppercase label */
+  margin-bottom: 0.85rem;
+  color: var(--teal);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.case h1,
+.case-hero h1 {
+  margin-bottom: 1rem;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.lede {
+  max-width: 38rem;
+  margin-bottom: 0;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+/* Role / When / Tools / Status */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  margin: 2rem 0 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--line);
+}
+
+.facts div {
+  padding: 1.15rem 1.1rem 1.2rem;
+  background: #fff;
+}
+
+.facts dt {
+  margin: 0;
+  color: var(--teal);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.facts dd {
+  margin: 0.4rem 0 0;
+}
+
+.case .block {
+  padding-top: 3.5rem;
+}
+
+.case h2 {
+  margin-bottom: 0.85rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.case h3 {
+  margin-bottom: 0.3rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.prose {
+  max-width: 40rem;
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* Screens of the design */
+.board {
+  margin: 1.5rem 0 0;
+}
+
+.frames {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+
+ .frame-img {
+  width: 100%;
+  height: auto;              /* show the whole design, any height */
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper-2);
+
+}
+
+.frame-name {
+  margin: 0.55rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.board figcaption {
+  margin-top: 0.85rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+/* Numbered process steps */
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: 0.5rem 1rem;
+  padding: 1.35rem 0;
+  border-top: 1px solid var(--line);
+  counter-increment: step;
+}
+
+.steps li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  color: var(--lilac-deep);
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.steps p {
+  max-width: 40rem;
+  margin: 0;
+}
+
+
+/* Button-style link to the Figma prototype */
+.proto-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  background: var(--lilac);
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.proto-link:hover,
+.proto-link:focus-visible {
+  background: var(--pill-hover);
+  color: var(--lilac-deep);
+  transform: translateY(-2px);
+}
+
+
+/* ==========================================================================
+   8. SMALL SCREENS
+   ========================================================================== */
+
+@media (max-width: 860px) {
+  .facts  { grid-template-columns: 1fr 1fr; }
+  .frames { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 640px) {
+  .pill-nav a {
+    min-width: 0;
+    padding-inline: 1rem;
+  }
+
+  /* Home: stack the intro and the links */
+  .home-top {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .card {
+    width: 68vw;
+  }
+
+  /* About: place + year drop under the title */
+  .exp-list li {
+    grid-template-columns: 1fr auto;
+  }
+
+  .exp-list .place {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .facts,
+  .frames {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Respect people who turn animations off in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .card,
+  .card-label,
+  .back-link,
+  .back-link span,
+  .pill-nav a,
+  .footer-nav a {
+    transition: none;
+  }
+}
