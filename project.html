@@ -4,16 +4,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Assistive Devices Website Design — Dalena Nguyen</title>
+  <title>Assistive Devices Website — Dalena Nguyen</title>
   <meta name="description"
-    content="Case study: a website design in Figma for 3D-printable assistive devices. The design is finished and development is in progress.">
+    content="Case study: a responsive website for 3D-printable assistive devices, designed in Figma and built in HTML and CSS for IAT 235 Information Design at SFU.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500&display=swap"
-    rel="stylesheet"> -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -29,121 +26,238 @@
         <a class="back-link" href="index.html#work"><span aria-hidden="true">←</span> Back to work</a>
         <nav class="pill-nav" aria-label="Primary">
           <ul>
-            <li><a href="index.html#work" aria-current="page">work</a></li>
-            <li><a href="about.html">about</a></li>
-            <li><a href="about.html#contact">contact</a></li>
+            <li><a href="index.html#work" aria-current="page">Work</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="about.html#contact">Contact</a></li>
           </ul>
         </nav>
       </header>
 
+      <!-- Title, quick facts, skills and links -->
       <header class="case-hero">
         <div>
           <p class="eyebrow">Case study</p>
           <h1>Assistive Devices Website</h1>
-          <p class="lede">A website design for 3D-printable assistive devices.</p>
+          <p class="lede">A responsive website for 3D-printable assistive devices, designed in Figma and built in HTML
+            and CSS.</p>
+
           <dl class="facts">
             <div>
               <dt>Role</dt>
-              <dd>Web Designer</dd>
+              <dd>Web designer and developer</dd>
             </div>
             <div>
               <dt>When</dt>
-              <dd>2026</dd>
-            </div>
-            <div>
-              <dt>Tools</dt>
-              <dd>Figma</dd>
+              <dd>Sep – Dec 2026</dd>
             </div>
             <div>
               <dt>Course</dt>
-              <dd>235</dd>
+              <dd>IAT 235: Information Design, SFU</dd>
+            </div>
+            <div>
+              <dt>Team</dt>
+              <dd>Group project (Group 7)</dd>
             </div>
           </dl>
+
+          <div class="skills">
+            <h2 class="skills-label">Skills &amp; tools</h2>
+            <ul class="chips">
+              <li>Figma</li>
+              <li>Prototyping</li>
+              <li>UI design</li>
+              <li>Information design</li>
+              <li>HTML</li>
+              <li>Semantic HTML</li>
+              <li>CSS</li>
+              <li>CSS Grid</li>
+              <li>Responsive layout</li>
+              <li>Git &amp; GitHub Pages</li>
+              <li>VS Code</li>
+            </ul>
+          </div>
+
+          <div class="actions">
+            <a class="proto-link" href="https://pages.github.sfu.ca/dna54/Group7-P4-IAT235/" target="_blank"
+              rel="noopener">Open the live site <span aria-hidden="true">→</span></a>
+            <a class="proto-link is-outline"
+              href="https://www.figma.com/proto/RKi1NCIJHmF9tY2jklS1c3/P4-IAT235?node-id=0-1&t=3FPIZgmvmKEyvi2M-1"
+              target="_blank" rel="noopener">Open the Figma prototype <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </header>
+
       <article class="case">
         <div>
+
           <section class="block">
-            <h2>About</h2>
+            <h2>The goal</h2>
             <div class="prose">
-              <p>People with disabilities often need small, low-cost tools, like a knife with a better grip or a stand
-                that makes a phone easier to read. This site gathers a few of those devices in one place.</p>
-              <p>Each device needs to work for two kinds of visitors: the people who will use it, and the people who
-                will 3D print and build it.</p>
+              <p>Many people with disabilities rely on small, low-cost tools, and many of those can be 3D printed. I
+                designed the pages in Figma and built the site in HTML and CSS with my group, so a visitor can quickly
+                find a device, see if it could help them, and (if they have a printer) find out how to make it.</p>
             </div>
           </section>
+
           <section class="block">
-            <h2>The pages</h2>
-            <div class="prose">
-              <p>The homepage introduces the site and lets you pick a device. Each device has its own page with the same
-                layout: information for users, then information for makers.</p>
-            </div>
-            <figure class="board">
-              <div class="frames">
-                <div class="frame">
-                  <img class="frame-img" src="images/Homepage.png" alt="Figma design of the homepage">
-                  <p class="frame-name">Homepage</p>
-                </div>
-                <div class="frame">
-                  <img class="frame-img" src="images/Arthtiris Knife Guide.png"
-                    alt="Figma design of the Knife Guide Arthritis Aid page">
-                  <p class="frame-name">Knife Guide</p>
-                </div>
-                <div class="frame">
-                  <img class="frame-img" src="images/Adaptive Utensil Handles for IKEA IDENTITET.png"
-                    alt="Figma design of the Adaptive Utensil Handles page">
-                  <p class="frame-name">Utensil Handles</p>
-                </div>
-                <div class="frame">
-                  <img class="frame-img" src="images/Smartphone Magnification stand.png"
-                    alt="Figma design of the Smartphone Magnification Stand page">
-                  <p class="frame-name">Smartphone Stand</p>
-                </div>
-              </div>
-              <figcaption>Every device page uses the same layout, so the next device is easy to add.</figcaption>
-            </figure>
-          </section>
-          <section class="block">
-            <h2>Process</h2>
+            <h2>Key decisions</h2>
             <ol class="steps">
               <li>
                 <div>
-                  <h3>Decide what each page needs</h3>
-                  <p>For users: what the device is, who it helps, and how to use it. For makers: skills needed, print
-                    time, assembly time, tools, and build instructions.</p>
+                  <h3>Separate "users" from "makers"</h3>
+                  <p>Each device has two audiences with different questions. Users want to know what it is, who it
+                    helps and how to use it. Makers need skills, print time, assembly time, tools and build steps.
+                    Splitting the page stops either group from wading through information that isn't for them.</p>
                 </div>
               </li>
               <li>
                 <div>
-                  <h3>Set the visual branding</h3>
-                  <p>I picked a calm blue palette and kept the type simple so the information is easy to read.</p>
+                  <h3>Shortcut links on the homepage</h3>
+                  <p>Each device card has "Info for Users" and "Info for Makers" links that jump straight to the right
+                    section. I added them so a visitor reaches what they need in one click instead of two.</p>
                 </div>
               </li>
               <li>
                 <div>
-                  <h3>Design the main layout</h3>
-                  <p>I built one page layout in Figma, with a header, a user section, a maker section, and links to
-                    other devices. Then I reused it for every device.</p>
+                  <h3>One layout for every device</h3>
+                  <p>All device pages share the same structure and stylesheet. That makes the pages predictable to
+                    read, keeps the group's work consistent, and means adding a fourth device is mostly copying a
+                    page.</p>
                 </div>
               </li>
               <li>
                 <div>
-                  <h3>Finish the layout</h3>
-                  <p>The completed design is in Figma.</p>
+                  <h3>Calm blue palette and simple type</h3>
+                  <p>The audience includes people with low vision or limited dexterity, so I kept the colours calm,
+                    the type plain and the text large enough to read comfortably.</p>
                 </div>
               </li>
             </ol>
           </section>
+
           <section class="block">
-            <h2>Prototype</h2>
+            <h2>The Figma designs</h2>
             <div class="prose">
-              <p>Click through the Figma prototype to try the design yourself.</p>
+              <p>Click any screen to enlarge it and read the details.</p>
             </div>
 
-            <a class="proto-link" href="https://www.figma.com/proto/RKi1NCIJHmF9tY2jklS1c3/P4-IAT235?node-id=0-1&t=3FPIZgmvmKEyvi2M-1" target="_blank" rel="noopener">
-              Open the Figma prototype <span aria-hidden="true">→</span>
-            </a>
+            <figure class="board">
+              <div class="frames">
+                <div class="frame">
+                  <button class="zoom" type="button" data-zoom="images/Homepage.png"
+                    data-alt="Figma design of the homepage" data-caption="Homepage">
+                    <img class="frame-img" src="images/Homepage.png" alt="Figma design of the homepage. Click to enlarge.">
+                    <span class="zoom-hint" aria-hidden="true">⤢</span>
+                  </button>
+                  <p class="frame-name">Homepage</p>
+                </div>
+                <div class="frame">
+                  <button class="zoom" type="button" data-zoom="images/Arthtiris Knife Guide.png"
+                    data-alt="Figma design of the Knife Guide Arthritis Aid page" data-caption="Knife Guide">
+                    <img class="frame-img" src="images/Arthtiris Knife Guide.png"
+                      alt="Figma design of the Knife Guide Arthritis Aid page. Click to enlarge.">
+                    <span class="zoom-hint" aria-hidden="true">⤢</span>
+                  </button>
+                  <p class="frame-name">Knife Guide</p>
+                </div>
+                <div class="frame">
+                  <button class="zoom" type="button" data-zoom="images/Adaptive Utensil Handles for IKEA IDENTITET.png"
+                    data-alt="Figma design of the Adaptive Utensil Handles page" data-caption="Utensil Handles">
+                    <img class="frame-img" src="images/Adaptive Utensil Handles for IKEA IDENTITET.png"
+                      alt="Figma design of the Adaptive Utensil Handles page. Click to enlarge.">
+                    <span class="zoom-hint" aria-hidden="true">⤢</span>
+                  </button>
+                  <p class="frame-name">Utensil Handles</p>
+                </div>
+                <div class="frame">
+                  <button class="zoom" type="button" data-zoom="images/Smartphone Magnification stand.png"
+                    data-alt="Figma design of the Smartphone Magnification Stand page" data-caption="Smartphone Stand">
+                    <img class="frame-img" src="images/Smartphone Magnification stand.png"
+                      alt="Figma design of the Smartphone Magnification Stand page. Click to enlarge.">
+                    <span class="zoom-hint" aria-hidden="true">⤢</span>
+                  </button>
+                  <p class="frame-name">Smartphone Stand</p>
+                </div>
+              </div>
+            </figure>
           </section>
+
+          <section class="block">
+            <h2>How the design evolved</h2>
+
+            <div class="iteration">
+              <p class="tag">Iteration 1</p>
+              <h3>Homepage: from "pick a device" to device cards</h3>
+              <p>My first homepage introduced the site and asked visitors to choose a device. I redesigned it from a
+                new Figma mockup so that each device became a card with a picture, its name and two shortcut links.
+                Visitors can now see what each device looks like and jump to the right information without opening
+                the page first.</p>
+            </div>
+
+            <div class="iteration">
+              <p class="tag">Iteration 2</p>
+              <h3>From Figma frames to a responsive build</h3>
+              <p>Figma frames are a fixed size, but a real site has to fit any screen. When I built the pages I
+                rebuilt the layouts with CSS Grid so columns reflow, and I adjusted spacing, image sizes and content
+                as I saw the pages in a browser. That is why the live pages differ in places from the Figma frames
+                above.</p>
+            </div>
+          </section>
+
+          <section class="block">
+            <h2>Challenges and discoveries</h2>
+            <div class="iteration">
+              <h3>Turning a mockup into a flexible layout</h3>
+              <p>I was new to writing a full layout in HTML and CSS. I broke the work into stages: first the HTML
+                structure, then the layout styling, then the navigation. Building in stages made problems small
+                enough to fix one at a time, and I discovered how much CSS Grid does for a multi-column layout.</p>
+            </div>
+            <div class="iteration">
+              <h3>Writing structure, not just styling</h3>
+              <p>The brief required semantic HTML and correctly ordered headings. I had to plan each page's outline
+                before styling it, which also made the pages easier to scan and easier for assistive technology to
+                navigate.</p>
+            </div>
+            <div class="iteration">
+              <h3>Keeping three device pages consistent</h3>
+              <p>With separate pages for the smartphone stand, knife guide and utensil handles, small differences in
+                spacing and headings crept in. Sharing one layout and fixing them against the Figma design kept the
+                site feeling like one product.</p>
+            </div>
+          </section>
+
+          <section class="block">
+            <h2>The finished site</h2>
+            <div class="prose">
+              <p>The built site is live. Scroll inside the window below, or open it in its own tab.</p>
+            </div>
+            <div class="site-preview">
+              <div class="site-preview-bar" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <p>pages.github.sfu.ca/dna54/Group7-P4-IAT235</p>
+              </div>
+              <iframe src="https://pages.github.sfu.ca/dna54/Group7-P4-IAT235/" title="Live Assistive Devices website"
+                loading="lazy"></iframe>
+            </div>
+            <p class="note">Preview not loading? <a href="https://pages.github.sfu.ca/dna54/Group7-P4-IAT235/"
+                target="_blank" rel="noopener">Open the live site in a new tab</a>.</p>
+          </section>
+
+          <section class="block">
+            <h2>What I learned</h2>
+            <div class="prose">
+              <p>Design decisions only prove themselves in the browser. Seeing the pages at real sizes showed me
+                spacing, text and layout problems that the Figma frames hid, and fixing them taught me that design
+                and code should be revised together.</p>
+              <p>If I did this again, I would:</p>
+            </div>
+            <ul class="iteration-list">
+              <li>test the Figma prototype with people who would actually use these devices before writing any code;</li>
+              <li>agree on shared layout rules and class names with my group on day one;</li>
+              <li>update the Figma frames after each change in code, so the design and the site never drift apart.</li>
+            </ul>
+          </section>
+
         </div>
       </article>
 
@@ -155,13 +269,69 @@
       <p class="footer-name">Dalena Nguyen</p>
       <nav class="footer-nav" aria-label="Footer">
         <ul>
-          <li><a href="index.html#work" aria-current="page">work</a></li>
-          <li><a href="about.html">about</a></li>
-          <li><a href="about.html#contact">contact</a></li>
+          <li><a href="index.html#work" aria-current="page">Work</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="about.html#contact">Contact</a></li>
         </ul>
       </nav>
     </div>
   </footer>
+
+  <!-- Image viewer: opens when you click a Figma screen -->
+  <dialog class="lightbox" id="lightbox" aria-label="Enlarged image">
+    <button class="lightbox-close" type="button" aria-label="Close">✕</button>
+    <button class="lightbox-nav prev" type="button" aria-label="Previous image">←</button>
+    <button class="lightbox-nav next" type="button" aria-label="Next image">→</button>
+    <figure>
+      <img id="lightbox-img" src="" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </dialog>
+
+  <script>
+    /* Image viewer: click a screen to enlarge, Esc or click outside to close,
+       left/right arrow keys (or the buttons) to flip between screens. */
+    (function () {
+      var dialog = document.getElementById('lightbox');
+      if (!dialog || !dialog.showModal) return;
+
+      var img = document.getElementById('lightbox-img');
+      var caption = document.getElementById('lightbox-caption');
+      var triggers = [].slice.call(document.querySelectorAll('[data-zoom]'));
+      var current = 0;
+
+      function show(i) {
+        current = (i + triggers.length) % triggers.length;
+        var t = triggers[current];
+        img.src = t.getAttribute('data-zoom');
+        img.alt = t.getAttribute('data-alt') || '';
+        caption.textContent = t.getAttribute('data-caption') || '';
+        dialog.scrollTop = 0;
+      }
+
+      triggers.forEach(function (t, i) {
+        t.addEventListener('click', function () {
+          show(i);
+          dialog.showModal();
+          document.body.style.overflow = 'hidden';   // stop the page scrolling behind
+        });
+      });
+
+      dialog.querySelector('.lightbox-close').addEventListener('click', function () { dialog.close(); });
+      dialog.querySelector('.prev').addEventListener('click', function () { show(current - 1); });
+      dialog.querySelector('.next').addEventListener('click', function () { show(current + 1); });
+
+      // Click on the dark area (not the image) closes it
+      dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+      dialog.addEventListener('close', function () { document.body.style.overflow = ''; });
+
+      document.addEventListener('keydown', function (e) {
+        if (!dialog.open) return;
+        if (e.key === 'ArrowLeft') show(current - 1);
+        if (e.key === 'ArrowRight') show(current + 1);
+      });
+    })();
+  </script>
 </body>
 
 </html>

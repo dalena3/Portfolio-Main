@@ -846,3 +846,339 @@ img.collage {
     transition: none;
   }
 }
+
+
+/* ==========================================================================
+   9. CASE STUDY EXTRAS (project.html): links, skills, zoom, live preview
+   ========================================================================== */
+
+/* Row of buttons (live site + prototype) */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.actions .proto-link {
+  margin-top: 0;
+}
+
+/* Outlined version of the button */
+.proto-link.is-outline {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.proto-link.is-outline:hover,
+.proto-link.is-outline:focus-visible {
+  background: var(--pill-hover);
+  box-shadow: inset 0 0 0 1px var(--lilac-deep);
+}
+
+/* Skills & tools chips */
+.skills {
+  margin-top: 2rem;
+}
+
+.skills-label {
+  margin: 0 0 0.75rem;
+  color: var(--teal);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: var(--paper-2);
+  font-size: 0.95rem;
+}
+
+/* Design screens: 2 per row, click to enlarge */
+.frames {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.zoom {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.zoom .frame-img {
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.zoom:hover .frame-img,
+.zoom:focus-visible .frame-img {
+  box-shadow: 0 12px 30px rgba(150, 176, 210, 0.35);
+  transform: translateY(-3px);
+}
+
+.zoom:focus-visible {
+  outline: 3px solid var(--lilac-deep);
+  outline-offset: 4px;
+  border-radius: 18px;
+}
+
+.zoom-hint {                     /* little "enlarge" badge in the corner */
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* Full-screen image viewer */
+.lightbox {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 4rem 1.25rem 3rem;
+  border: 0;
+  overflow-y: auto;
+  background: rgba(26, 35, 50, 0.9);
+  color: #fff;
+}
+
+.lightbox::backdrop {
+  background: rgba(26, 35, 50, 0.9);
+}
+
+.lightbox figure {
+  width: min(1200px, 100%);       /* big enough to read the small text */
+  margin: 0 auto;
+}
+
+.lightbox img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.lightbox figcaption {
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+.lightbox-close,
+.lightbox-nav {
+  position: fixed;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.lightbox-close { top: 1rem; right: 1rem; }
+.lightbox-nav { top: 50%; transform: translateY(-50%); }
+.lightbox-nav.prev { left: 1rem; }
+.lightbox-nav.next { right: 1rem; }
+
+.lightbox-close:hover,
+.lightbox-nav:hover,
+.lightbox-close:focus-visible,
+.lightbox-nav:focus-visible {
+  background: var(--lilac);
+}
+
+/* Process blocks (iterations) */
+.iteration {
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.iteration:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.iteration .tag {
+  margin: 0 0 0.35rem;
+  color: var(--lilac-deep);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.iteration p {
+  max-width: 40rem;
+}
+
+.iteration p:last-child {
+  margin-bottom: 0;
+}
+
+/* Live site preview in a little browser window */
+.site-preview {
+  margin-top: 1.5rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+}
+
+.site-preview-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1rem;
+  background: var(--paper-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-preview-bar span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--line-strong);
+  opacity: 0.45;
+}
+
+.site-preview-bar p {
+  margin: 0 0 0 0.6rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.site-preview iframe {
+  display: block;
+  width: 100%;
+  height: min(75vh, 680px);
+  border: 0;
+}
+
+.note {
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 640px) {
+  .frames {
+    grid-template-columns: 1fr;
+  }
+
+  .lightbox-nav {
+    top: auto;
+    bottom: 1rem;
+    transform: none;
+  }
+}
+
+/* Bullet list used in "What I learned" */
+.iteration-list {
+  max-width: 40rem;
+  margin: 0.25rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.iteration-list li {
+  margin-bottom: 0.5rem;
+}
+
+.iteration-list li::marker {
+  color: var(--lilac-deep);
+}
+
+
+/* ==========================================================================
+   10. HCI CASE STUDY EXTRAS (hci.html)
+   ========================================================================== */
+
+/* Two quote cards side by side (research findings) */
+.finding-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.finding {
+  padding: 1.25rem 1.4rem;
+  border-radius: 18px;
+  background: var(--paper-2);
+}
+
+.finding .tag {
+  margin: 0 0 0.4rem;
+  color: var(--lilac-deep);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.finding p:last-child {
+  margin-bottom: 0;
+}
+
+/* Phone screenshots: two side by side, kept a readable size */
+.frames.pair {
+  grid-template-columns: repeat(2, minmax(0, 340px));
+  justify-content: start;
+}
+
+/* One big image (the mind map) */
+.frames.one {
+  grid-template-columns: minmax(0, 680px);
+}
+
+/* Photo credit under an image caption */
+.credit {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+@media (max-width: 640px) {
+  .finding-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .frames.pair {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+}
+
+/* Space between a numbered list and the paragraph after it */
+.steps + .prose {
+  margin-top: 1.25rem;
+}

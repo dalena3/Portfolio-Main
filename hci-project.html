@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Maps in Greyscale (HCI Research) — Dalena Nguyen</title>
+  <meta name="description"
+    content="Case study: a research and design study on how greyscale changes the way people read Google Maps, and a pattern-coding design that adds cues beyond colour. IAT 201, SFU.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <main id="main">
+    <div class="page">
+
+      <!-- Top row: back link + nav pill -->
+      <header class="page-top">
+        <a class="back-link" href="index.html#work"><span aria-hidden="true">←</span> Back to work</a>
+        <nav class="pill-nav" aria-label="Primary">
+          <ul>
+            <li><a href="index.html#work" aria-current="page">Work</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="about.html#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <!-- Title, quick facts and skills -->
+      <header class="case-hero">
+        <div>
+          <p class="eyebrow">Case study · HCI research</p>
+          <h1>Google Maps in Greyscale</h1>
+          <p class="lede">A research and design study on how losing colour changes the way people read a map, and a
+            pattern-coding design that gives them cues beyond colour.</p>
+
+          <dl class="facts">
+            <div>
+              <dt>Role</dt>
+              <dd>UX researcher and designer</dd>
+            </div>
+            <div>
+              <dt>When</dt>
+              <dd>Oct 2026</dd>
+            </div>
+            <div>
+              <dt>Course</dt>
+              <dd>IAT 201: Human-Computer Interaction and Cognition, SFU</dd>
+            </div>
+            <div>
+              <dt>Team</dt>
+              <dd>Pair project with Sai Thanaruban</dd>
+            </div>
+          </dl>
+
+          <div class="skills">
+            <h2 class="skills-label">Skills &amp; methods</h2>
+            <ul class="chips">
+              <li>UX research</li>
+              <li>Diary study</li>
+              <li>Sensation &amp; perception</li>
+              <li>Gestalt principles</li>
+              <li>Colour and contrast</li>
+              <li>Accessibility</li>
+              <li>Sketching &amp; annotation</li>
+              <li>Hypothesis writing</li>
+              <li>Design rationale</li>
+              <li>Research writing (APA)</li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <article class="case">
+        <div>
+
+          <section class="block">
+            <h2>The question</h2>
+            <div class="prose">
+              <p>Google Maps uses colour to tell you almost everything: blue water, green parks, red and yellow
+                traffic, a red delay time. We asked what happens to a navigation app when colour is not available,
+                and whether we could design something that still works.</p>
+              <p>It matters most while driving, when people have only a quick glance at the screen. It also matters
+                for anyone who sees colour differently, and in bright sunlight or on a dimmed screen.</p>
+            </div>
+          </section>
+
+          <section class="block">
+            <h2>Research: three days in greyscale</h2>
+            <div class="prose">
+              <p>We each set our phones to greyscale for a weekend (Friday to Sunday) and kept a diary of what
+                changed when we used Google Maps.</p>
+            </div>
+
+            <div class="finding-grid">
+              <div class="finding">
+                <p class="tag">What I found</p>
+                <p>Land and water blended together. I took a longer route because the alternatives all looked the
+                  same, and I got a little lost. By the end of the weekend I felt more wary about using the map.</p>
+              </div>
+              <div class="finding">
+                <p class="tag">What Sai found</p>
+                <p>Red and yellow traffic looked alike, and a 7-minute transit delay faded into the surrounding text.
+                  Checking took more effort, and Sai realised patterns or symbols could back up the colour.</p>
+              </div>
+            </div>
+
+            <figure class="board">
+              <div class="frames pair">
+                <div class="frame">
+                  <button class="zoom" type="button" data-zoom="images/hci-transit-colour.jpg" data-alt="Google Maps transit directions in colour, with the delay shown in red" data-caption="In colour: the 7-minute delay is easy to spot">
+                    <img class="frame-img" src="images/hci-transit-colour.jpg" alt="Google Maps transit directions in colour, with the delay shown in red. Click to enlarge.">
+                    <span class="zoom-hint" aria-hidden="true">⤢</span>
+                  </button>
+                  <p class="frame-name">In colour: the 7-minute delay is easy to spot <span class="credit">Screenshot: Sai</span></p>
+                </div>
+                <div class="frame">
+                  <button class="zoom" type="button" data-zoom="images/hci-transit-greyscale.jpg" data-alt="The same transit directions in greyscale, where the delay blends into the text" data-caption="In greyscale: the delay blends in">
+                    <img class="frame-img" src="images/hci-transit-greyscale.jpg" alt="The same transit directions in greyscale, where the delay blends into the text. Click to enlarge.">
+                    <span class="zoom-hint" aria-hidden="true">⤢</span>
+                  </button>
+                  <p class="frame-name">In greyscale: the delay blends in <span class="credit">Photo: Sai</span></p>
+                </div>
+              </div>
+              <figcaption>The same delay in colour and in greyscale. In colour the red text stands out; in greyscale
+                it looks like everything else.</figcaption>
+            </figure>
+          </section>
+
+          <section class="block">
+            <h2>Making sense of it</h2>
+            <div class="prose">
+              <p>We used theory to explain what we saw, so the design would rest on more than opinion.</p>
+            </div>
+            <ol class="steps">
+              <li>
+                <div>
+                  <h3>Sensation</h3>
+                  <p>Greyscale removes hue and saturation and keeps only lightness, so features can only be told
+                    apart by how light or dark they are. Sunlight or a dimmed screen shrinks even that.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h3>Perception</h3>
+                  <p>People interpret what they sense using familiar frames. When land and water look alike, or red
+                    and yellow traffic look alike, the map takes more effort to read.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h3>Gestalt principles</h3>
+                  <p>Figure/ground says the chosen route should stand out from the background, and similarity says
+                    things that look alike are grouped together. In greyscale both break down.</p>
+                </div>
+              </li>
+            </ol>
+            <div class="prose">
+              <p>This gave us two research questions: how does removing colour affect cognitive load during
+                navigation, and do people trust a greyscale map less?</p>
+            </div>
+          </section>
+
+          <section class="block">
+            <h2>Key decisions</h2>
+            <ol class="steps">
+              <li>
+                <div>
+                  <h3>Fix three things, not everything</h3>
+                  <p>We focused on the information that matters most to a driver: water versus land, traffic level,
+                    and travel delays. A small, clear change is easier to judge than a total redesign.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h3>Use familiar symbols, not subtle shades</h3>
+                  <p>Waves for water, car icons for traffic and exclamation marks for delays. People already know what
+                    these mean, so they can recognise them instead of working out small differences in grey.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h3>Add cues alongside colour, don't replace it</h3>
+                  <p>We followed the guideline to use colour together with other cues. That keeps the map familiar in
+                    colour and gives people with colour-vision differences a second way to read it.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h3>Show levels with density and count</h3>
+                  <p>More car icons mean heavier traffic, and one or two exclamation marks show how long a delay is.</p>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="block">
+            <h2>How the design evolved</h2>
+
+            <div class="iteration">
+              <p class="tag">Iteration 1</p>
+              <h3>Replace everything colour did</h3>
+              <p>Our first mind map listed every job colour does on the map: water, parks, the main route and
+                alternatives, traffic and the "you are here" dot. Our design response had three stages: strong
+                light/dark contrast, patterns for water and parks, then thick outlined lines for the route, thin
+                dashed lines for alternatives, and outlined location dots. It was thorough, but it was a whole new map
+                style, not one focused decision.</p>
+            </div>
+
+            <figure class="board">
+              <div class="frames one">
+                <div class="frame">
+                  <button class="zoom" type="button" data-zoom="images/hci-mindmap.jpg" data-alt="Hand-drawn mind map linking sensation, perception and interpretation to a three-stage design response" data-caption="Our first mind map">
+                    <img class="frame-img" src="images/hci-mindmap.jpg" alt="Hand-drawn mind map linking sensation, perception and interpretation to a three-stage design response. Click to enlarge.">
+                    <span class="zoom-hint" aria-hidden="true">⤢</span>
+                  </button>
+                  <p class="frame-name">Our first mind map</p>
+                </div>
+              </div>
+            </figure>
+
+            <div class="iteration">
+              <p class="tag">Iteration 2</p>
+              <h3>One rule: pattern coding</h3>
+              <p>We realised the assignment asked for one focused design decision, so we stopped and narrowed
+                everything into a single rule: put patterns and symbols on the few things that matter most. We also
+                rewrote our research questions, from "what is the effect of removing colour?" to questions about
+                cognitive load and trust that our design could actually answer.</p>
+            </div>
+
+            <div class="iteration">
+              <p class="tag">Iteration 3</p>
+              <h3>Trying it on real screens</h3>
+              <p>We drew the patterns onto real greyscale screenshots to see if they read at a glance. This is where
+                the final set came from: waves on water, cars for traffic and exclamation marks for delays.</p>
+            </div>
+          </section>
+
+          <section class="block">
+            <h2>The design</h2>
+            <div class="prose">
+              <p>Our hypothesis: if we use a wave pattern for water, car icons for traffic and exclamation marks for
+                delays, people will find it easier to tell water from land, judge traffic and spot delays in
+                greyscale than if they rely on shades alone. Click any image to enlarge it.</p>
+            </div>
+
+            <figure class="board">
+              <div class="frames pair">
+                <div class="frame">
+                  <button class="zoom" type="button" data-zoom="images/hci-map-before.jpg" data-alt="Greyscale Google Maps route view before pattern coding" data-caption="Before: water, land and traffic all look alike">
+                    <img class="frame-img" src="images/hci-map-before.jpg" alt="Greyscale Google Maps route view before pattern coding. Click to enlarge.">
+                    <span class="zoom-hint" aria-hidden="true">⤢</span>
+                  </button>
+                  <p class="frame-name">Before: water, land and traffic all look alike <span class="credit">Photo: Sai</span></p>
+                </div>
+                <div class="frame">
+                  <button class="zoom" type="button" data-zoom="images/hci-map-after.jpg" data-alt="The same map annotated with wave patterns for water and car icons for traffic" data-caption="After: waves for water, cars for traffic">
+                    <img class="frame-img" src="images/hci-map-after.jpg" alt="The same map annotated with wave patterns for water and car icons for traffic. Click to enlarge.">
+                    <span class="zoom-hint" aria-hidden="true">⤢</span>
+                  </button>
+                  <p class="frame-name">After: waves for water, cars for traffic <span class="credit">Photo: Sai</span></p>
+                </div>
+              </div>
+            </figure>
+
+            <figure class="board">
+              <div class="frames pair">
+                <div class="frame">
+                  <button class="zoom" type="button" data-zoom="images/hci-delay-before.jpg" data-alt="Greyscale transit screen before any pattern coding" data-caption="Before: delay text in greyscale">
+                    <img class="frame-img" src="images/hci-delay-before.jpg" alt="Greyscale transit screen before any pattern coding. Click to enlarge.">
+                    <span class="zoom-hint" aria-hidden="true">⤢</span>
+                  </button>
+                  <p class="frame-name">Before: delay text in greyscale <span class="credit">Photo: Dalena</span></p>
+                </div>
+                <div class="frame">
+                  <button class="zoom" type="button" data-zoom="images/hci-delay-after.jpg" data-alt="The same screen annotated with exclamation marks to show the level of delay" data-caption="After: exclamation marks flag the delay">
+                    <img class="frame-img" src="images/hci-delay-after.jpg" alt="The same screen annotated with exclamation marks to show the level of delay. Click to enlarge.">
+                    <span class="zoom-hint" aria-hidden="true">⤢</span>
+                  </button>
+                  <p class="frame-name">After: exclamation marks flag the delay <span class="credit">Photo: Dalena</span></p>
+                </div>
+              </div>
+            </figure>
+
+            <div class="prose">
+              <p>We expected three benefits: the map is easier to read, it takes less mental effort, and people trust
+                it more because they are less unsure what it is telling them. The same idea could extend to parks,
+                buildings and transit lines.</p>
+            </div>
+          </section>
+
+          <section class="block">
+            <h2>Trade-offs and challenges</h2>
+            <div class="iteration">
+              <h3>Patterns can be misread</h3>
+              <p>If people confuse one exclamation mark with two, they could misjudge how bad a delay is and choose a
+                slower route. This is why the symbols have to be simple and consistent.</p>
+            </div>
+            <div class="iteration">
+              <h3>Fine detail disappears in real conditions</h3>
+              <p>Sun and a dimmed screen can wash out small patterns, and a small phone screen limits how much
+                detail fits. We wrote down that the symbols need enough contrast and must not overcrowd the map.</p>
+            </div>
+            <div class="iteration">
+              <h3>Patterns don't grab attention like colour</h3>
+              <p>In peripheral vision colour pops but small shapes don't, so a driver glancing at the screen might
+                not notice a car icon until they look straight at it. We designed for a student driving to campus
+                at rush hour and recorded this as the main risk.</p>
+            </div>
+            <div class="iteration">
+              <h3>Limits of our evidence</h3>
+              <p>Our findings come from our own diaries and annotated screenshots, not from testing with other
+                people, so the benefits are a hypothesis. Scheduling around two busy timetables also cut into our
+                working time.</p>
+            </div>
+          </section>
+
+          <section class="block">
+            <h2>What I learned</h2>
+            <div class="prose">
+              <p>New knowledge worked best when it limited the design instead of adding to it. Sensation and
+                perception theory told us greyscale leaves only lightness, so we had to choose cues that still work,
+                and we had to be honest about their downsides.</p>
+              <p>If I did this again, I would:</p>
+            </div>
+            <ul class="iteration-list">
+              <li>narrow the scope earlier, before generating lots of ideas;</li>
+              <li>check each claim against a source as I write, so there is more time to revise;</li>
+              <li>divide the research questions sooner and draft well before the deadline week;</li>
+              <li>build a clickable prototype and test it with other drivers to see if the patterns really work.</li>
+            </ul>
+          </section>
+
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page footer-inner">
+      <p class="footer-name">Dalena Nguyen</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="index.html#work" aria-current="page">Work</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="about.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Image viewer: opens when you click an image -->
+  <dialog class="lightbox" id="lightbox" aria-label="Enlarged image">
+    <button class="lightbox-close" type="button" aria-label="Close">✕</button>
+    <button class="lightbox-nav prev" type="button" aria-label="Previous image">←</button>
+    <button class="lightbox-nav next" type="button" aria-label="Next image">→</button>
+    <figure>
+      <img id="lightbox-img" src="" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </dialog>
+
+  <script>
+    /* Image viewer: click an image to enlarge, Esc or click outside to close,
+       left/right arrow keys (or the buttons) to flip between images. */
+    (function () {
+      var dialog = document.getElementById('lightbox');
+      if (!dialog || !dialog.showModal) return;
+
+      var img = document.getElementById('lightbox-img');
+      var caption = document.getElementById('lightbox-caption');
+      var triggers = [].slice.call(document.querySelectorAll('[data-zoom]'));
+      var current = 0;
+
+      function show(i) {
+        current = (i + triggers.length) % triggers.length;
+        var t = triggers[current];
+        img.src = t.getAttribute('data-zoom');
+        img.alt = t.getAttribute('data-alt') || '';
+        caption.textContent = t.getAttribute('data-caption') || '';
+        dialog.scrollTop = 0;
+      }
+
+      triggers.forEach(function (t, i) {
+        t.addEventListener('click', function () {
+          show(i);
+          dialog.showModal();
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      dialog.querySelector('.lightbox-close').addEventListener('click', function () { dialog.close(); });
+      dialog.querySelector('.prev').addEventListener('click', function () { show(current - 1); });
+      dialog.querySelector('.next').addEventListener('click', function () { show(current + 1); });
+      dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+      dialog.addEventListener('close', function () { document.body.style.overflow = ''; });
+
+      document.addEventListener('keydown', function (e) {
+        if (!dialog.open) return;
+        if (e.key === 'ArrowLeft') show(current - 1);
+        if (e.key === 'ArrowRight') show(current + 1);
+      });
+    })();
+  </script>
+</body>
+
+</html>
